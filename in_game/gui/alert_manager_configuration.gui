@@ -1,0 +1,368 @@
+#------------------------
+# Windows
+#------------------------
+window = {
+    name = "alert_manager_config_window"
+    parentanchor = center
+    size = { 1000 800 }
+    using = bg_age_event_inner
+    using = bg_age_event_frame
+
+    widget = {
+		size = { 100% 100% }
+		
+		allow_outside = yes
+
+        vbox = {
+            text_single = {
+                autoresize = yes
+                multiline = yes
+                align = center|nobaseline
+                using = Font_Type_Headers
+                using = Font_Size_Small
+                default_format = "#color_white"
+                text = "ALERT_CONFIG_TITLE"
+            }
+
+            hbox = {
+                layoutpolicy_horizontal = expanding
+                margin_left = 30
+                margin_right = 30
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_special_alerts_active" {}
+                    
+                    visible = "[GetScriptedGui('is_special_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Special Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_special_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                }
+                button_default = {
+                    size = { 150 32 }
+                    block "button_special_alerts_inactive" {}
+
+                    visible = "[GetScriptedGui('is_special_alert_section_hidden').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Special Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_special_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_black_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_red_alerts_active" {}
+
+                    visible = "[GetScriptedGui('is_red_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Red Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_red_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_red_alerts_inacitve" {}
+
+                    visible = "[GetScriptedGui('is_red_alert_section_hidden').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Red Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_red_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_black_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_orange_alerts_active" {}
+
+                    visible = "[GetScriptedGui('is_orange_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Orange Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_orange_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_orange_alerts_inactive" {}
+
+                    visible = "[GetScriptedGui('is_orange_alert_section_hidden').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Orange Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_orange_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_black_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_yellow_alerts_active" {}
+
+                    visible = "[GetScriptedGui('is_yellow_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Yellow Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_yellow_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_yellow_alerts_inactive" {}
+
+                    visible = "[GetScriptedGui('is_yellow_alert_section_hidden').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Yellow Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_yellow_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_black_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_green_alerts_active" {}
+
+                    visible = "[GetScriptedGui('is_green_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Green Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_green_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                }
+
+                button_default = {
+                    size = { 150 32 }
+                    block "button_green_alerts_inactive" {}
+
+                    visible = "[GetScriptedGui('is_green_alert_section_hidden').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "Green Alerts"
+                    tooltip = ""
+                    onclick = "[GetScriptedGui('toggle_green_alert_section_visibility').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_black_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+            }
+
+            # Special Alerts
+            vbox = {
+                visible = "[GetScriptedGui('is_special_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_visible__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_visible__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_mid_green_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_hidden__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_hidden__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                
+                    modify_texture = {
+                        using = color_red_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+            }
+
+            # Red Alerts
+            vbox = {
+                visible = "[GetScriptedGui('is_red_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_visible__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_visible__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_mid_green_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_hidden__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_hidden__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                
+                    modify_texture = {
+                        using = color_red_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+            }
+
+            # Orange Alerts
+            vbox = {
+                visible = "[GetScriptedGui('is_orange_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_visible__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_visible__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_mid_green_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_hidden__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_hidden__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                
+                    modify_texture = {
+                        using = color_red_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+            }
+
+            # Yellow Alerts
+            vbox = {
+                visible = "[GetScriptedGui('is_yellow_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_visible__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_visible__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_mid_green_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_hidden__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_hidden__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                
+                    modify_texture = {
+                        using = color_red_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+            }
+
+            # Green Alerts
+            vbox = {
+                visible = "[GetScriptedGui('is_green_alert_section_visible').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_visible__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_visible__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    
+                    modify_texture = {
+                        using = color_mid_green_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+                
+                button_default = {
+                    size = { 250 32 }
+                    block "button_is_hidden__lack_pop_for_rgo" {}
+
+                    visible = "[GetScriptedGui('is_hidden__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                    
+                    text = "ALERT_TOGGLE_BUTTON_lack_pop_for_rgo"
+                    tooltip = "ALERT_TOGGLE_TOOLTIP"
+                    onclick = "[GetScriptedGui('toggle_visibility__lack_pop_for_rgo').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                
+                    modify_texture = {
+                        using = color_red_texture
+                        blend_mode = overlay
+                        alpha = 0.8
+                    }
+                }
+            }
+        }
+    }
+}

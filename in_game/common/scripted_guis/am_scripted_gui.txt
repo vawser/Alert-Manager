@@ -1,0 +1,4208 @@
+﻿# Alert Visibility checks that are applied to the visible element in the alert_banner objects
+
+#---------------------------
+# Init
+#---------------------------
+alert_manager_init = {
+    effect = {
+        if = {
+            limit = { NOT = { has_variable = alert_manager_tag_initalized } }
+            
+            set_variable = { name = alert_manager_tag_initalized value = 1 }
+            
+            set_variable = { name = special_alert_section_visibility value = 0 }
+            set_variable = { name = red_alert_section_visibility value = 0 }
+            set_variable = { name = orange_alert_section_visibility value = 0 }
+            set_variable = { name = yellow_alert_section_visibility value = 0 }
+            set_variable = { name = green_alert_section_visibility value = 1 }
+            
+            set_variable = { name = alert_visibility__call_ally value = 1 }
+            set_variable = { name = alert_visibility__diplo value = 1 }
+            set_variable = { name = alert_visibility__war value = 1 }
+            set_variable = { name = alert_visibility__situation value = 1 }
+            set_variable = { name = alert_visibility__disaster value = 1 }
+            set_variable = { name = alert_visibility__potential_disaster value = 1 }
+            set_variable = { name = alert_visibility__mission value = 1 }
+            set_variable = { name = alert_visibility__annexation value = 1 }
+            set_variable = { name = alert_visibility__io_law value = 1 }
+            set_variable = { name = alert_visibility__parliament_in_session value = 1 }
+            set_variable = { name = alert_visibility__has_disease value = 1 }
+            set_variable = { name = alert_visibility__has_constructions_missing_input value = 1 }
+            set_variable = { name = alert_visibility__has_starving_provinces value = 1 }
+            set_variable = { name = alert_visibility__dangerous_relation value = 1 }
+            set_variable = { name = alert_visibility__can_intervene_in_rival_war value = 1 }
+            set_variable = { name = alert_visibility__estate_unhappy_with_lack_of_parliament value = 1 }
+            set_variable = { name = alert_visibility__has_call_for_peace value = 1 }
+            set_variable = { name = alert_visibility__can_potentially_be_target_of_io value = 1 }
+            set_variable = { name = alert_visibility__has_negative_enforced_war_goal value = 1 }
+            set_variable = { name = alert_visibility__has_negative_white_peace value = 1 }
+            set_variable = { name = alert_visibility__has_io_breaking value = 1 }
+            set_variable = { name = alert_visibility__has_over_diplomacy_limit value = 1 }
+            set_variable = { name = alert_visibility__member_leaving_union value = 1 }
+            set_variable = { name = alert_visibility__clan_can_become_landed value = 1 }
+            set_variable = { name = alert_visibility__has_imminent_revolt value = 1 }
+            set_variable = { name = alert_visibility__has_dangerous_deficit value = 1 }
+            set_variable = { name = alert_visibility__has_low_army_maintenance value = 1 }
+            set_variable = { name = alert_visibility__has_low_navy_maintenance value = 1 }
+            set_variable = { name = alert_visibility__has_high_war_exhaustion value = 1 }
+            set_variable = { name = alert_visibility__has_high_doom value = 1 }
+            set_variable = { name = alert_visibility__has_army_with_very_low_food value = 1 }
+            set_variable = { name = alert_visibility__has_rebellious_estates value = 1 }
+            set_variable = { name = alert_visibility__has_high_inflation value = 1 }
+            set_variable = { name = alert_visibility__has_maxed_out_stored_research_progress value = 1 }
+            set_variable = { name = alert_visibility__has_rebellious_subjects value = 1 }
+            set_variable = { name = alert_visibility__has_raised_army_levies_in_peace value = 1 }
+            set_variable = { name = alert_visibility__has_raised_navy_levies_in_peace value = 1 }
+            set_variable = { name = alert_visibility__lack_societal_value_requirements_for_government_reform value = 1 }
+            set_variable = { name = alert_visibility__has_not_enough_goods_for_any_ship_repairs value = 1 }
+            set_variable = { name = alert_visibility__is_over_fort_limit value = 1 }
+            set_variable = { name = alert_visibility__has_weather_system value = 1 }
+            set_variable = { name = alert_visibility__has_less_power_in_union value = 1 }
+            set_variable = { name = alert_visibility__has_low_food_stockpile_market value = 1 }
+            set_variable = { name = alert_visibility__depopulating_locations value = 1 }
+            set_variable = { name = alert_visibility__has_risk_starving_provinces value = 1 }
+            set_variable = { name = alert_visibility__has_conquered_provinces value = 1 }
+            set_variable = { name = alert_visibility__has_doom value = 1 }
+            set_variable = { name = alert_visibility__truce_ending value = 1 }
+            set_variable = { name = alert_visibility__has_nearly_maxed_out_stored_research_progress value = 1 }
+            set_variable = { name = alert_visibility__has_army_with_low_food value = 1 }
+            set_variable = { name = alert_visibility__has_unhappy_estates value = 1 }
+            set_variable = { name = alert_visibility__has_pirates_in_maritime_areas value = 1 }
+            set_variable = { name = alert_visibility__has_inflation value = 1 }
+            set_variable = { name = alert_visibility__has_inefficient_minting value = 1 }
+            set_variable = { name = alert_visibility__has_unprofitable_trade value = 1 }
+            set_variable = { name = alert_visibility__has_no_supplies_trade value = 1 }
+            set_variable = { name = alert_visibility__has_expiring_contracts value = 1 }
+            set_variable = { name = alert_visibility__can_join_targetted_io value = 1 }
+            set_variable = { name = alert_visibility__has_unmarried_adult_ruler value = 1 }
+            set_variable = { name = alert_visibility__has_unmarried_adult_heir value = 1 }
+            set_variable = { name = alert_visibility__is_heir_underage value = 1 }
+            set_variable = { name = alert_visibility__is_heir_incompetent value = 1 }
+            set_variable = { name = alert_visibility__is_ruler_incompetent value = 1 }
+            set_variable = { name = alert_visibility__has_army_without_leader value = 1 }
+            set_variable = { name = alert_visibility__has_navy_outside_range value = 1 }
+            set_variable = { name = alert_visibility__has_unprofitable_buildings value = 1 }
+            set_variable = { name = alert_visibility__has_buildings_missing_input value = 1 }
+            set_variable = { name = alert_visibility__lack_pop_promotion_to_fill_buildings value = 1 }
+            set_variable = { name = alert_visibility__lack_pop_for_rgo value = 1 }
+            set_variable = { name = alert_visibility__has_pop_needs value = 1 }
+            set_variable = { name = alert_visibility__has_blockaded_ports value = 1 }
+            set_variable = { name = alert_visibility__has_exiled_units value = 1 }
+            set_variable = { name = alert_visibility__has_armies_on_ice value = 1 }
+            set_variable = { name = alert_visibility__has_navies_stuck_in_ice value = 1 }
+            set_variable = { name = alert_visibility__has_navy_attrition value = 1 }
+            set_variable = { name = alert_visibility__is_voter_in_active_resolution value = 1 }
+            set_variable = { name = alert_visibility__has_possible_revolt value = 1 }
+            set_variable = { name = alert_visibility__lack_cabinet_for_cabinet_action value = 1 }
+            set_variable = { name = alert_visibility__has_disloyal_subjects value = 1 }
+            set_variable = { name = alert_visibility__has_over_accepted_culture_limit value = 1 }
+            set_variable = { name = alert_visibility__missing_explorer value = 1 }
+            set_variable = { name = alert_visibility__has_low_purity value = 1 }
+            set_variable = { name = alert_visibility__has_not_enough_goods_for_ship_repairs value = 1 }
+            set_variable = { name = alert_visibility__is_at_fort_limit value = 1 }
+            set_variable = { name = alert_visibility__annexing_disloyal_subject value = 1 }
+            set_variable = { name = alert_visibility__has_casus_belli value = 1 }
+            set_variable = { name = alert_visibility__lacks_of_rivals value = 1 }
+            set_variable = { name = alert_visibility__can_player_call_parliament value = 1 }
+            set_variable = { name = alert_visibility__no_parliament_debate value = 1 }
+            set_variable = { name = alert_visibility__has_available_trade_capacity value = 1 }
+            set_variable = { name = alert_visibility__can_do_more_research value = 1 }
+            set_variable = { name = alert_visibility__can_embrace_institutions value = 1 }
+            set_variable = { name = alert_visibility__has_possible_country_rank_upgrade value = 1 }
+            set_variable = { name = alert_visibility__has_possible_reform value = 1 }
+            set_variable = { name = alert_visibility__has_possible_law value = 1 }
+            set_variable = { name = alert_visibility__has_possible_formable_country value = 1 }
+            set_variable = { name = alert_visibility__has_possible_cabinet_action value = 1 }
+            set_variable = { name = alert_visibility__has_positive_enforced_war_goal value = 1 }
+            set_variable = { name = alert_visibility__has_positive_white_peace value = 1 }
+            set_variable = { name = alert_visibility__has_unraised_levies_in_war value = 1 }
+            set_variable = { name = alert_visibility__has_max_diplomats_available value = 1 }
+            set_variable = { name = alert_visibility__has_religious_aspect_available value = 1 }
+            set_variable = { name = alert_visibility__can_spend_religious_influence value = 1 }
+            set_variable = { name = alert_visibility__can_use_religious_action value = 1 }
+            set_variable = { name = alert_visibility__has_religious_focus_available value = 1 }
+            set_variable = { name = alert_visibility__has_unmarried_children value = 1 }
+            set_variable = { name = alert_visibility__can_request_aid value = 1 }
+            set_variable = { name = alert_visibility__heir_can_have_better_education value = 1 }
+            set_variable = { name = alert_visibility__can_join_sect value = 1 }
+            set_variable = { name = alert_visibility__can_invite_religious_figure value = 1 }
+            set_variable = { name = alert_visibility__has_uneducated_child value = 1 }
+            set_variable = { name = alert_visibility__is_startup_help value = 1 }
+            set_variable = { name = alert_visibility__non_expert_welcome value = 1 }
+            set_variable = { name = alert_visibility__start_new_mission value = 1 }
+            set_variable = { name = alert_visibility__has_not_any_control_groups value = 1 }
+
+        }
+    }
+}
+
+# Special Alert Section
+is_special_alert_section_visible = {
+    is_shown = {
+        var:special_alert_section_visibility = { compare_value = 1 }
+    }
+}
+
+is_special_alert_section_hidden = {
+    is_shown = {
+        var:special_alert_section_visibility = { compare_value = 0 }
+    }
+}
+
+toggle_special_alert_section_visibility = {
+    effect = {
+        if = {
+            limit = { 
+                var:special_alert_section_visibility = { compare_value = 0 }
+            }
+            
+            set_variable = { name = special_alert_section_visibility value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:special_alert_section_visibility = { compare_value = 1 }
+            }
+            
+            set_variable = { name = special_alert_section_visibility value = 0 }
+        }
+    }
+}
+
+# Red Alert Section
+is_red_alert_section_visible = {
+    is_shown = {
+        var:red_alert_section_visibility = { compare_value = 1 }
+    }
+}
+
+is_red_alert_section_hidden = {
+    is_shown = {
+        var:red_alert_section_visibility = { compare_value = 0 }
+    }
+}
+
+toggle_red_alert_section_visibility = {
+    effect = {
+        if = {
+            limit = { 
+                var:red_alert_section_visibility = { compare_value = 0 }
+            }
+            
+            set_variable = { name = red_alert_section_visibility value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:red_alert_section_visibility = { compare_value = 1 }
+            }
+            
+            set_variable = { name = red_alert_section_visibility value = 0 }
+        }
+    }
+}
+
+# Orange Alert Section
+is_orange_alert_section_visible = {
+    is_shown = {
+        var:orange_alert_section_visibility = { compare_value = 1 }
+    }
+}
+
+is_orange_alert_section_hidden = {
+    is_shown = {
+        var:orange_alert_section_visibility = { compare_value = 0 }
+    }
+}
+
+toggle_orange_alert_section_visibility = {
+    effect = {
+        if = {
+            limit = { 
+                var:orange_alert_section_visibility = { compare_value = 0 }
+            }
+            
+            set_variable = { name = orange_alert_section_visibility value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:orange_alert_section_visibility = { compare_value = 1 }
+            }
+            
+            set_variable = { name = orange_alert_section_visibility value = 0 }
+        }
+    }
+}
+
+# Yellow Alert Section
+is_yellow_alert_section_visible = {
+    is_shown = {
+        var:yellow_alert_section_visibility = { compare_value = 1 }
+    }
+}
+
+is_yellow_alert_section_hidden = {
+    is_shown = {
+        var:yellow_alert_section_visibility = { compare_value = 0 }
+    }
+}
+
+toggle_yellow_alert_section_visibility = {
+    effect = {
+        if = {
+            limit = { 
+                var:yellow_alert_section_visibility = { compare_value = 0 }
+            }
+            
+            set_variable = { name = yellow_alert_section_visibility value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:yellow_alert_section_visibility = { compare_value = 1 }
+            }
+            
+            set_variable = { name = yellow_alert_section_visibility value = 0 }
+        }
+    }
+}
+
+# Green Alert Section
+is_green_alert_section_visible = {
+    is_shown = {
+        var:green_alert_section_visibility = { compare_value = 1 }
+    }
+}
+
+is_green_alert_section_hidden = {
+    is_shown = {
+        var:green_alert_section_visibility = { compare_value = 0 }
+    }
+}
+
+toggle_green_alert_section_visibility = {
+    effect = {
+        if = {
+            limit = { 
+                var:green_alert_section_visibility = { compare_value = 0 }
+            }
+            
+            set_variable = { name = green_alert_section_visibility value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:green_alert_section_visibility = { compare_value = 1 }
+            }
+            
+            set_variable = { name = green_alert_section_visibility value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# call_ally
+#---------------------------
+is_visible__call_ally = {
+    is_shown = {
+        NOT = { var:alert_visibility__call_ally = { compare_value = 0 } }
+    }
+}
+
+is_hidden__call_ally = {
+    is_shown = {
+        NOT = { var:alert_visibility__call_ally = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__call_ally = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__call_ally = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__call_ally value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__call_ally = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__call_ally value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# diplo
+#---------------------------
+is_visible__diplo = {
+    is_shown = {
+        NOT = { var:alert_visibility__diplo = { compare_value = 0 } }
+    }
+}
+
+is_hidden__diplo = {
+    is_shown = {
+        NOT = { var:alert_visibility__diplo = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__diplo = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__diplo = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__diplo value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__diplo = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__diplo value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# war
+#---------------------------
+is_visible__war = {
+    is_shown = {
+        NOT = { var:alert_visibility__war = { compare_value = 0 } }
+    }
+}
+
+is_hidden__war = {
+    is_shown = {
+        NOT = { var:alert_visibility__war = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__war = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__war = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__war value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__war = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__war value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# situation
+#---------------------------
+is_visible__situation = {
+    is_shown = {
+        NOT = { var:alert_visibility__situation = { compare_value = 0 } }
+    }
+}
+
+is_hidden__situation = {
+    is_shown = {
+        NOT = { var:alert_visibility__situation = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__situation = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__situation = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__situation value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__situation = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__situation value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# disaster
+#---------------------------
+is_visible__disaster = {
+    is_shown = {
+        NOT = { var:alert_visibility__disaster = { compare_value = 0 } }
+    }
+}
+
+is_hidden__disaster = {
+    is_shown = {
+        NOT = { var:alert_visibility__disaster = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__disaster = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__disaster = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__disaster value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__disaster = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__disaster value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# potential_disaster
+#---------------------------
+is_visible__potential_disaster = {
+    is_shown = {
+        NOT = { var:alert_visibility__potential_disaster = { compare_value = 0 } }
+    }
+}
+
+is_hidden__potential_disaster = {
+    is_shown = {
+        NOT = { var:alert_visibility__potential_disaster = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__potential_disaster = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__potential_disaster = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__potential_disaster value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__potential_disaster = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__potential_disaster value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# mission
+#---------------------------
+is_visible__mission = {
+    is_shown = {
+        NOT = { var:alert_visibility__mission = { compare_value = 0 } }
+    }
+}
+
+is_hidden__mission = {
+    is_shown = {
+        NOT = { var:alert_visibility__mission = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__mission = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__mission = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__mission value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__mission = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__mission value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# annexation
+#---------------------------
+is_visible__annexation = {
+    is_shown = {
+        NOT = { var:alert_visibility__annexation = { compare_value = 0 } }
+    }
+}
+
+is_hidden__annexation = {
+    is_shown = {
+        NOT = { var:alert_visibility__annexation = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__annexation = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__annexation = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__annexation value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__annexation = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__annexation value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# io_law
+#---------------------------
+is_visible__io_law = {
+    is_shown = {
+        NOT = { var:alert_visibility__io_law = { compare_value = 0 } }
+    }
+}
+
+is_hidden__io_law = {
+    is_shown = {
+        NOT = { var:alert_visibility__io_law = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__io_law = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__io_law = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__io_law value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__io_law = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__io_law value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# parliament_in_session
+#---------------------------
+is_visible__parliament_in_session = {
+    is_shown = {
+        NOT = { var:alert_visibility__parliament_in_session = { compare_value = 0 } }
+    }
+}
+
+is_hidden__parliament_in_session = {
+    is_shown = {
+        NOT = { var:alert_visibility__parliament_in_session = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__parliament_in_session = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__parliament_in_session = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__parliament_in_session value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__parliament_in_session = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__parliament_in_session value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_disease
+#---------------------------
+is_visible__has_disease = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_disease = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_disease = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_disease = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_disease = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_disease = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_disease value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_disease = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_disease value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_constructions_missing_input
+#---------------------------
+is_visible__has_constructions_missing_input = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_constructions_missing_input = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_constructions_missing_input = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_constructions_missing_input = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_constructions_missing_input = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_constructions_missing_input = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_constructions_missing_input value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_constructions_missing_input = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_constructions_missing_input value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_starving_provinces
+#---------------------------
+is_visible__has_starving_provinces = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_starving_provinces = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_starving_provinces = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_starving_provinces = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_starving_provinces = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_starving_provinces = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_starving_provinces value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_starving_provinces = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_starving_provinces value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# dangerous_relation
+#---------------------------
+is_visible__dangerous_relation = {
+    is_shown = {
+        NOT = { var:alert_visibility__dangerous_relation = { compare_value = 0 } }
+    }
+}
+
+is_hidden__dangerous_relation = {
+    is_shown = {
+        NOT = { var:alert_visibility__dangerous_relation = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__dangerous_relation = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__dangerous_relation = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__dangerous_relation value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__dangerous_relation = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__dangerous_relation value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_intervene_in_rival_war
+#---------------------------
+is_visible__can_intervene_in_rival_war = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_intervene_in_rival_war = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_intervene_in_rival_war = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_intervene_in_rival_war = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_intervene_in_rival_war = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_intervene_in_rival_war = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_intervene_in_rival_war value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_intervene_in_rival_war = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_intervene_in_rival_war value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# estate_unhappy_with_lack_of_parliament
+#---------------------------
+is_visible__estate_unhappy_with_lack_of_parliament = {
+    is_shown = {
+        NOT = { var:alert_visibility__estate_unhappy_with_lack_of_parliament = { compare_value = 0 } }
+    }
+}
+
+is_hidden__estate_unhappy_with_lack_of_parliament = {
+    is_shown = {
+        NOT = { var:alert_visibility__estate_unhappy_with_lack_of_parliament = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__estate_unhappy_with_lack_of_parliament = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__estate_unhappy_with_lack_of_parliament = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__estate_unhappy_with_lack_of_parliament value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__estate_unhappy_with_lack_of_parliament = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__estate_unhappy_with_lack_of_parliament value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_call_for_peace
+#---------------------------
+is_visible__has_call_for_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_call_for_peace = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_call_for_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_call_for_peace = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_call_for_peace = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_call_for_peace = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_call_for_peace value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_call_for_peace = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_call_for_peace value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_potentially_be_target_of_io
+#---------------------------
+is_visible__can_potentially_be_target_of_io = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_potentially_be_target_of_io = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_potentially_be_target_of_io = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_potentially_be_target_of_io = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_potentially_be_target_of_io = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_potentially_be_target_of_io = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_potentially_be_target_of_io value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_potentially_be_target_of_io = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_potentially_be_target_of_io value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_negative_enforced_war_goal
+#---------------------------
+is_visible__has_negative_enforced_war_goal = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_negative_enforced_war_goal = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_negative_enforced_war_goal = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_negative_enforced_war_goal = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_negative_enforced_war_goal = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_negative_enforced_war_goal = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_negative_enforced_war_goal value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_negative_enforced_war_goal = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_negative_enforced_war_goal value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_negative_white_peace
+#---------------------------
+is_visible__has_negative_white_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_negative_white_peace = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_negative_white_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_negative_white_peace = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_negative_white_peace = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_negative_white_peace = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_negative_white_peace value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_negative_white_peace = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_negative_white_peace value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_io_breaking
+#---------------------------
+is_visible__has_io_breaking = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_io_breaking = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_io_breaking = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_io_breaking = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_io_breaking = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_io_breaking = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_io_breaking value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_io_breaking = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_io_breaking value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_over_diplomacy_limit
+#---------------------------
+is_visible__has_over_diplomacy_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_over_diplomacy_limit = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_over_diplomacy_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_over_diplomacy_limit = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_over_diplomacy_limit = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_over_diplomacy_limit = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_over_diplomacy_limit value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_over_diplomacy_limit = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_over_diplomacy_limit value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# member_leaving_union
+#---------------------------
+is_visible__member_leaving_union = {
+    is_shown = {
+        NOT = { var:alert_visibility__member_leaving_union = { compare_value = 0 } }
+    }
+}
+
+is_hidden__member_leaving_union = {
+    is_shown = {
+        NOT = { var:alert_visibility__member_leaving_union = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__member_leaving_union = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__member_leaving_union = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__member_leaving_union value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__member_leaving_union = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__member_leaving_union value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# clan_can_become_landed
+#---------------------------
+is_visible__clan_can_become_landed = {
+    is_shown = {
+        NOT = { var:alert_visibility__clan_can_become_landed = { compare_value = 0 } }
+    }
+}
+
+is_hidden__clan_can_become_landed = {
+    is_shown = {
+        NOT = { var:alert_visibility__clan_can_become_landed = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__clan_can_become_landed = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__clan_can_become_landed = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__clan_can_become_landed value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__clan_can_become_landed = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__clan_can_become_landed value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_imminent_revolt
+#---------------------------
+is_visible__has_imminent_revolt = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_imminent_revolt = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_imminent_revolt = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_imminent_revolt = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_imminent_revolt = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_imminent_revolt = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_imminent_revolt value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_imminent_revolt = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_imminent_revolt value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_dangerous_deficit
+#---------------------------
+is_visible__has_dangerous_deficit = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_dangerous_deficit = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_dangerous_deficit = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_dangerous_deficit = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_dangerous_deficit = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_dangerous_deficit = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_dangerous_deficit value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_dangerous_deficit = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_dangerous_deficit value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_low_army_maintenance
+#---------------------------
+is_visible__has_low_army_maintenance = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_army_maintenance = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_low_army_maintenance = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_army_maintenance = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_low_army_maintenance = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_low_army_maintenance = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_army_maintenance value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_low_army_maintenance = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_army_maintenance value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_low_navy_maintenance
+#---------------------------
+is_visible__has_low_navy_maintenance = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_navy_maintenance = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_low_navy_maintenance = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_navy_maintenance = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_low_navy_maintenance = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_low_navy_maintenance = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_navy_maintenance value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_low_navy_maintenance = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_navy_maintenance value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_high_war_exhaustion
+#---------------------------
+is_visible__has_high_war_exhaustion = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_high_war_exhaustion = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_high_war_exhaustion = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_high_war_exhaustion = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_high_war_exhaustion = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_high_war_exhaustion = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_high_war_exhaustion value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_high_war_exhaustion = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_high_war_exhaustion value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_high_doom
+#---------------------------
+is_visible__has_high_doom = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_high_doom = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_high_doom = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_high_doom = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_high_doom = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_high_doom = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_high_doom value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_high_doom = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_high_doom value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_army_with_very_low_food
+#---------------------------
+is_visible__has_army_with_very_low_food = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_army_with_very_low_food = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_army_with_very_low_food = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_army_with_very_low_food = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_army_with_very_low_food = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_army_with_very_low_food = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_army_with_very_low_food value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_army_with_very_low_food = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_army_with_very_low_food value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_rebellious_estates
+#---------------------------
+is_visible__has_rebellious_estates = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_rebellious_estates = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_rebellious_estates = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_rebellious_estates = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_rebellious_estates = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_rebellious_estates = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_rebellious_estates value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_rebellious_estates = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_rebellious_estates value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_high_inflation
+#---------------------------
+is_visible__has_high_inflation = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_high_inflation = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_high_inflation = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_high_inflation = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_high_inflation = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_high_inflation = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_high_inflation value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_high_inflation = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_high_inflation value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_maxed_out_stored_research_progress
+#---------------------------
+is_visible__has_maxed_out_stored_research_progress = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_maxed_out_stored_research_progress = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_maxed_out_stored_research_progress = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_maxed_out_stored_research_progress = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_maxed_out_stored_research_progress = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_maxed_out_stored_research_progress = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_maxed_out_stored_research_progress value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_maxed_out_stored_research_progress = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_maxed_out_stored_research_progress value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_rebellious_subjects
+#---------------------------
+is_visible__has_rebellious_subjects = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_rebellious_subjects = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_rebellious_subjects = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_rebellious_subjects = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_rebellious_subjects = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_rebellious_subjects = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_rebellious_subjects value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_rebellious_subjects = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_rebellious_subjects value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_raised_army_levies_in_peace
+#---------------------------
+is_visible__has_raised_army_levies_in_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_raised_army_levies_in_peace = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_raised_army_levies_in_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_raised_army_levies_in_peace = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_raised_army_levies_in_peace = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_raised_army_levies_in_peace = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_raised_army_levies_in_peace value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_raised_army_levies_in_peace = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_raised_army_levies_in_peace value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_raised_navy_levies_in_peace
+#---------------------------
+is_visible__has_raised_navy_levies_in_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_raised_navy_levies_in_peace = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_raised_navy_levies_in_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_raised_navy_levies_in_peace = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_raised_navy_levies_in_peace = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_raised_navy_levies_in_peace = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_raised_navy_levies_in_peace value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_raised_navy_levies_in_peace = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_raised_navy_levies_in_peace value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# lack_societal_value_requirements_for_government_reform
+#---------------------------
+is_visible__lack_societal_value_requirements_for_government_reform = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_societal_value_requirements_for_government_reform = { compare_value = 0 } }
+    }
+}
+
+is_hidden__lack_societal_value_requirements_for_government_reform = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_societal_value_requirements_for_government_reform = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__lack_societal_value_requirements_for_government_reform = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__lack_societal_value_requirements_for_government_reform = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_societal_value_requirements_for_government_reform value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__lack_societal_value_requirements_for_government_reform = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_societal_value_requirements_for_government_reform value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_not_enough_goods_for_any_ship_repairs
+#---------------------------
+is_visible__has_not_enough_goods_for_any_ship_repairs = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_not_enough_goods_for_any_ship_repairs = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_not_enough_goods_for_any_ship_repairs = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_not_enough_goods_for_any_ship_repairs = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_not_enough_goods_for_any_ship_repairs = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_not_enough_goods_for_any_ship_repairs = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_not_enough_goods_for_any_ship_repairs value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_not_enough_goods_for_any_ship_repairs = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_not_enough_goods_for_any_ship_repairs value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# is_over_fort_limit
+#---------------------------
+is_visible__is_over_fort_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_over_fort_limit = { compare_value = 0 } }
+    }
+}
+
+is_hidden__is_over_fort_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_over_fort_limit = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__is_over_fort_limit = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__is_over_fort_limit = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__is_over_fort_limit value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__is_over_fort_limit = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__is_over_fort_limit value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_weather_system
+#---------------------------
+is_visible__has_weather_system = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_weather_system = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_weather_system = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_weather_system = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_weather_system = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_weather_system = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_weather_system value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_weather_system = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_weather_system value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_less_power_in_union
+#---------------------------
+is_visible__has_less_power_in_union = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_less_power_in_union = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_less_power_in_union = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_less_power_in_union = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_less_power_in_union = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_less_power_in_union = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_less_power_in_union value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_less_power_in_union = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_less_power_in_union value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_low_food_stockpile_market
+#---------------------------
+is_visible__has_low_food_stockpile_market = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_food_stockpile_market = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_low_food_stockpile_market = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_food_stockpile_market = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_low_food_stockpile_market = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_low_food_stockpile_market = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_food_stockpile_market value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_low_food_stockpile_market = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_food_stockpile_market value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# depopulating_locations
+#---------------------------
+is_visible__depopulating_locations = {
+    is_shown = {
+        NOT = { var:alert_visibility__depopulating_locations = { compare_value = 0 } }
+    }
+}
+
+is_hidden__depopulating_locations = {
+    is_shown = {
+        NOT = { var:alert_visibility__depopulating_locations = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__depopulating_locations = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__depopulating_locations = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__depopulating_locations value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__depopulating_locations = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__depopulating_locations value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_risk_starving_provinces
+#---------------------------
+is_visible__has_risk_starving_provinces = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_risk_starving_provinces = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_risk_starving_provinces = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_risk_starving_provinces = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_risk_starving_provinces = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_risk_starving_provinces = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_risk_starving_provinces value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_risk_starving_provinces = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_risk_starving_provinces value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_conquered_provinces
+#---------------------------
+is_visible__has_conquered_provinces = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_conquered_provinces = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_conquered_provinces = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_conquered_provinces = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_conquered_provinces = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_conquered_provinces = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_conquered_provinces value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_conquered_provinces = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_conquered_provinces value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_doom
+#---------------------------
+is_visible__has_doom = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_doom = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_doom = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_doom = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_doom = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_doom = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_doom value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_doom = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_doom value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# truce_ending
+#---------------------------
+is_visible__truce_ending = {
+    is_shown = {
+        NOT = { var:alert_visibility__truce_ending = { compare_value = 0 } }
+    }
+}
+
+is_hidden__truce_ending = {
+    is_shown = {
+        NOT = { var:alert_visibility__truce_ending = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__truce_ending = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__truce_ending = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__truce_ending value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__truce_ending = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__truce_ending value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_nearly_maxed_out_stored_research_progress
+#---------------------------
+is_visible__has_nearly_maxed_out_stored_research_progress = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_nearly_maxed_out_stored_research_progress = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_nearly_maxed_out_stored_research_progress = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_nearly_maxed_out_stored_research_progress = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_nearly_maxed_out_stored_research_progress = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_nearly_maxed_out_stored_research_progress = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_nearly_maxed_out_stored_research_progress value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_nearly_maxed_out_stored_research_progress = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_nearly_maxed_out_stored_research_progress value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_army_with_low_food
+#---------------------------
+is_visible__has_army_with_low_food = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_army_with_low_food = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_army_with_low_food = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_army_with_low_food = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_army_with_low_food = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_army_with_low_food = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_army_with_low_food value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_army_with_low_food = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_army_with_low_food value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_unhappy_estates
+#---------------------------
+is_visible__has_unhappy_estates = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unhappy_estates = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_unhappy_estates = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unhappy_estates = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_unhappy_estates = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_unhappy_estates = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unhappy_estates value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_unhappy_estates = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unhappy_estates value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_pirates_in_maritime_areas
+#---------------------------
+is_visible__has_pirates_in_maritime_areas = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_pirates_in_maritime_areas = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_pirates_in_maritime_areas = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_pirates_in_maritime_areas = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_pirates_in_maritime_areas = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_pirates_in_maritime_areas = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_pirates_in_maritime_areas value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_pirates_in_maritime_areas = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_pirates_in_maritime_areas value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_inflation
+#---------------------------
+is_visible__has_inflation = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_inflation = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_inflation = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_inflation = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_inflation = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_inflation = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_inflation value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_inflation = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_inflation value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_inefficient_minting
+#---------------------------
+is_visible__has_inefficient_minting = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_inefficient_minting = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_inefficient_minting = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_inefficient_minting = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_inefficient_minting = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_inefficient_minting = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_inefficient_minting value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_inefficient_minting = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_inefficient_minting value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_unprofitable_trade
+#---------------------------
+is_visible__has_unprofitable_trade = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unprofitable_trade = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_unprofitable_trade = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unprofitable_trade = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_unprofitable_trade = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_unprofitable_trade = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unprofitable_trade value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_unprofitable_trade = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unprofitable_trade value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_no_supplies_trade
+#---------------------------
+is_visible__has_no_supplies_trade = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_no_supplies_trade = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_no_supplies_trade = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_no_supplies_trade = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_no_supplies_trade = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_no_supplies_trade = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_no_supplies_trade value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_no_supplies_trade = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_no_supplies_trade value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_expiring_contracts
+#---------------------------
+is_visible__has_expiring_contracts = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_expiring_contracts = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_expiring_contracts = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_expiring_contracts = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_expiring_contracts = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_expiring_contracts = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_expiring_contracts value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_expiring_contracts = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_expiring_contracts value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_join_targetted_io
+#---------------------------
+is_visible__can_join_targetted_io = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_join_targetted_io = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_join_targetted_io = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_join_targetted_io = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_join_targetted_io = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_join_targetted_io = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_join_targetted_io value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_join_targetted_io = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_join_targetted_io value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_unmarried_adult_ruler
+#---------------------------
+is_visible__has_unmarried_adult_ruler = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unmarried_adult_ruler = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_unmarried_adult_ruler = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unmarried_adult_ruler = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_unmarried_adult_ruler = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_unmarried_adult_ruler = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unmarried_adult_ruler value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_unmarried_adult_ruler = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unmarried_adult_ruler value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_unmarried_adult_heir
+#---------------------------
+is_visible__has_unmarried_adult_heir = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unmarried_adult_heir = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_unmarried_adult_heir = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unmarried_adult_heir = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_unmarried_adult_heir = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_unmarried_adult_heir = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unmarried_adult_heir value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_unmarried_adult_heir = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unmarried_adult_heir value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# is_heir_underage
+#---------------------------
+is_visible__is_heir_underage = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_heir_underage = { compare_value = 0 } }
+    }
+}
+
+is_hidden__is_heir_underage = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_heir_underage = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__is_heir_underage = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__is_heir_underage = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__is_heir_underage value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__is_heir_underage = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__is_heir_underage value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# is_heir_incompetent
+#---------------------------
+is_visible__is_heir_incompetent = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_heir_incompetent = { compare_value = 0 } }
+    }
+}
+
+is_hidden__is_heir_incompetent = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_heir_incompetent = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__is_heir_incompetent = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__is_heir_incompetent = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__is_heir_incompetent value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__is_heir_incompetent = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__is_heir_incompetent value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# is_ruler_incompetent
+#---------------------------
+is_visible__is_ruler_incompetent = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_ruler_incompetent = { compare_value = 0 } }
+    }
+}
+
+is_hidden__is_ruler_incompetent = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_ruler_incompetent = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__is_ruler_incompetent = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__is_ruler_incompetent = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__is_ruler_incompetent value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__is_ruler_incompetent = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__is_ruler_incompetent value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_army_without_leader
+#---------------------------
+is_visible__has_army_without_leader = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_army_without_leader = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_army_without_leader = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_army_without_leader = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_army_without_leader = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_army_without_leader = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_army_without_leader value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_army_without_leader = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_army_without_leader value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_navy_outside_range
+#---------------------------
+is_visible__has_navy_outside_range = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_navy_outside_range = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_navy_outside_range = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_navy_outside_range = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_navy_outside_range = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_navy_outside_range = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_navy_outside_range value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_navy_outside_range = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_navy_outside_range value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_unprofitable_buildings
+#---------------------------
+is_visible__has_unprofitable_buildings = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unprofitable_buildings = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_unprofitable_buildings = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unprofitable_buildings = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_unprofitable_buildings = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_unprofitable_buildings = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unprofitable_buildings value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_unprofitable_buildings = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unprofitable_buildings value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_buildings_missing_input
+#---------------------------
+is_visible__has_buildings_missing_input = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_buildings_missing_input = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_buildings_missing_input = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_buildings_missing_input = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_buildings_missing_input = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_buildings_missing_input = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_buildings_missing_input value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_buildings_missing_input = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_buildings_missing_input value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# lack_pop_promotion_to_fill_buildings
+#---------------------------
+is_visible__lack_pop_promotion_to_fill_buildings = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_pop_promotion_to_fill_buildings = { compare_value = 0 } }
+    }
+}
+
+is_hidden__lack_pop_promotion_to_fill_buildings = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_pop_promotion_to_fill_buildings = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__lack_pop_promotion_to_fill_buildings = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__lack_pop_promotion_to_fill_buildings = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_pop_promotion_to_fill_buildings value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__lack_pop_promotion_to_fill_buildings = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_pop_promotion_to_fill_buildings value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# lack_pop_for_rgo
+#---------------------------
+is_visible__lack_pop_for_rgo = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_pop_for_rgo = { compare_value = 0 } }
+    }
+}
+
+is_hidden__lack_pop_for_rgo = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_pop_for_rgo = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__lack_pop_for_rgo = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__lack_pop_for_rgo = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_pop_for_rgo value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__lack_pop_for_rgo = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_pop_for_rgo value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_pop_needs
+#---------------------------
+is_visible__has_pop_needs = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_pop_needs = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_pop_needs = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_pop_needs = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_pop_needs = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_pop_needs = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_pop_needs value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_pop_needs = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_pop_needs value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_blockaded_ports
+#---------------------------
+is_visible__has_blockaded_ports = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_blockaded_ports = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_blockaded_ports = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_blockaded_ports = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_blockaded_ports = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_blockaded_ports = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_blockaded_ports value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_blockaded_ports = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_blockaded_ports value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_exiled_units
+#---------------------------
+is_visible__has_exiled_units = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_exiled_units = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_exiled_units = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_exiled_units = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_exiled_units = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_exiled_units = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_exiled_units value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_exiled_units = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_exiled_units value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_armies_on_ice
+#---------------------------
+is_visible__has_armies_on_ice = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_armies_on_ice = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_armies_on_ice = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_armies_on_ice = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_armies_on_ice = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_armies_on_ice = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_armies_on_ice value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_armies_on_ice = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_armies_on_ice value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_navies_stuck_in_ice
+#---------------------------
+is_visible__has_navies_stuck_in_ice = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_navies_stuck_in_ice = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_navies_stuck_in_ice = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_navies_stuck_in_ice = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_navies_stuck_in_ice = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_navies_stuck_in_ice = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_navies_stuck_in_ice value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_navies_stuck_in_ice = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_navies_stuck_in_ice value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_navy_attrition
+#---------------------------
+is_visible__has_navy_attrition = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_navy_attrition = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_navy_attrition = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_navy_attrition = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_navy_attrition = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_navy_attrition = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_navy_attrition value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_navy_attrition = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_navy_attrition value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# is_voter_in_active_resolution
+#---------------------------
+is_visible__is_voter_in_active_resolution = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_voter_in_active_resolution = { compare_value = 0 } }
+    }
+}
+
+is_hidden__is_voter_in_active_resolution = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_voter_in_active_resolution = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__is_voter_in_active_resolution = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__is_voter_in_active_resolution = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__is_voter_in_active_resolution value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__is_voter_in_active_resolution = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__is_voter_in_active_resolution value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_possible_revolt
+#---------------------------
+is_visible__has_possible_revolt = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_revolt = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_possible_revolt = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_revolt = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_possible_revolt = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_possible_revolt = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_revolt value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_possible_revolt = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_revolt value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# lack_cabinet_for_cabinet_action
+#---------------------------
+is_visible__lack_cabinet_for_cabinet_action = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_cabinet_for_cabinet_action = { compare_value = 0 } }
+    }
+}
+
+is_hidden__lack_cabinet_for_cabinet_action = {
+    is_shown = {
+        NOT = { var:alert_visibility__lack_cabinet_for_cabinet_action = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__lack_cabinet_for_cabinet_action = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__lack_cabinet_for_cabinet_action = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_cabinet_for_cabinet_action value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__lack_cabinet_for_cabinet_action = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__lack_cabinet_for_cabinet_action value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_disloyal_subjects
+#---------------------------
+is_visible__has_disloyal_subjects = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_disloyal_subjects = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_disloyal_subjects = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_disloyal_subjects = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_disloyal_subjects = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_disloyal_subjects = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_disloyal_subjects value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_disloyal_subjects = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_disloyal_subjects value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_over_accepted_culture_limit
+#---------------------------
+is_visible__has_over_accepted_culture_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_over_accepted_culture_limit = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_over_accepted_culture_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_over_accepted_culture_limit = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_over_accepted_culture_limit = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_over_accepted_culture_limit = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_over_accepted_culture_limit value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_over_accepted_culture_limit = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_over_accepted_culture_limit value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# missing_explorer
+#---------------------------
+is_visible__missing_explorer = {
+    is_shown = {
+        NOT = { var:alert_visibility__missing_explorer = { compare_value = 0 } }
+    }
+}
+
+is_hidden__missing_explorer = {
+    is_shown = {
+        NOT = { var:alert_visibility__missing_explorer = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__missing_explorer = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__missing_explorer = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__missing_explorer value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__missing_explorer = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__missing_explorer value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_low_purity
+#---------------------------
+is_visible__has_low_purity = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_purity = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_low_purity = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_low_purity = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_low_purity = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_low_purity = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_purity value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_low_purity = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_low_purity value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_not_enough_goods_for_ship_repairs
+#---------------------------
+is_visible__has_not_enough_goods_for_ship_repairs = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_not_enough_goods_for_ship_repairs = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_not_enough_goods_for_ship_repairs = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_not_enough_goods_for_ship_repairs = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_not_enough_goods_for_ship_repairs = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_not_enough_goods_for_ship_repairs = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_not_enough_goods_for_ship_repairs value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_not_enough_goods_for_ship_repairs = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_not_enough_goods_for_ship_repairs value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# is_at_fort_limit
+#---------------------------
+is_visible__is_at_fort_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_at_fort_limit = { compare_value = 0 } }
+    }
+}
+
+is_hidden__is_at_fort_limit = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_at_fort_limit = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__is_at_fort_limit = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__is_at_fort_limit = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__is_at_fort_limit value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__is_at_fort_limit = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__is_at_fort_limit value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# annexing_disloyal_subject
+#---------------------------
+is_visible__annexing_disloyal_subject = {
+    is_shown = {
+        NOT = { var:alert_visibility__annexing_disloyal_subject = { compare_value = 0 } }
+    }
+}
+
+is_hidden__annexing_disloyal_subject = {
+    is_shown = {
+        NOT = { var:alert_visibility__annexing_disloyal_subject = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__annexing_disloyal_subject = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__annexing_disloyal_subject = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__annexing_disloyal_subject value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__annexing_disloyal_subject = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__annexing_disloyal_subject value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_casus_belli
+#---------------------------
+is_visible__has_casus_belli = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_casus_belli = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_casus_belli = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_casus_belli = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_casus_belli = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_casus_belli = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_casus_belli value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_casus_belli = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_casus_belli value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# lacks_of_rivals
+#---------------------------
+is_visible__lacks_of_rivals = {
+    is_shown = {
+        NOT = { var:alert_visibility__lacks_of_rivals = { compare_value = 0 } }
+    }
+}
+
+is_hidden__lacks_of_rivals = {
+    is_shown = {
+        NOT = { var:alert_visibility__lacks_of_rivals = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__lacks_of_rivals = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__lacks_of_rivals = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__lacks_of_rivals value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__lacks_of_rivals = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__lacks_of_rivals value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_player_call_parliament
+#---------------------------
+is_visible__can_player_call_parliament = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_player_call_parliament = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_player_call_parliament = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_player_call_parliament = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_player_call_parliament = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_player_call_parliament = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_player_call_parliament value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_player_call_parliament = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_player_call_parliament value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# no_parliament_debate
+#---------------------------
+is_visible__no_parliament_debate = {
+    is_shown = {
+        NOT = { var:alert_visibility__no_parliament_debate = { compare_value = 0 } }
+    }
+}
+
+is_hidden__no_parliament_debate = {
+    is_shown = {
+        NOT = { var:alert_visibility__no_parliament_debate = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__no_parliament_debate = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__no_parliament_debate = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__no_parliament_debate value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__no_parliament_debate = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__no_parliament_debate value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_available_trade_capacity
+#---------------------------
+is_visible__has_available_trade_capacity = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_available_trade_capacity = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_available_trade_capacity = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_available_trade_capacity = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_available_trade_capacity = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_available_trade_capacity = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_available_trade_capacity value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_available_trade_capacity = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_available_trade_capacity value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_do_more_research
+#---------------------------
+is_visible__can_do_more_research = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_do_more_research = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_do_more_research = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_do_more_research = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_do_more_research = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_do_more_research = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_do_more_research value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_do_more_research = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_do_more_research value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_embrace_institutions
+#---------------------------
+is_visible__can_embrace_institutions = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_embrace_institutions = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_embrace_institutions = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_embrace_institutions = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_embrace_institutions = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_embrace_institutions = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_embrace_institutions value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_embrace_institutions = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_embrace_institutions value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_possible_country_rank_upgrade
+#---------------------------
+is_visible__has_possible_country_rank_upgrade = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_country_rank_upgrade = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_possible_country_rank_upgrade = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_country_rank_upgrade = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_possible_country_rank_upgrade = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_possible_country_rank_upgrade = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_country_rank_upgrade value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_possible_country_rank_upgrade = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_country_rank_upgrade value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_possible_reform
+#---------------------------
+is_visible__has_possible_reform = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_reform = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_possible_reform = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_reform = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_possible_reform = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_possible_reform = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_reform value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_possible_reform = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_reform value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_possible_law
+#---------------------------
+is_visible__has_possible_law = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_law = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_possible_law = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_law = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_possible_law = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_possible_law = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_law value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_possible_law = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_law value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_possible_formable_country
+#---------------------------
+is_visible__has_possible_formable_country = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_formable_country = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_possible_formable_country = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_formable_country = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_possible_formable_country = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_possible_formable_country = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_formable_country value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_possible_formable_country = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_formable_country value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_possible_cabinet_action
+#---------------------------
+is_visible__has_possible_cabinet_action = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_cabinet_action = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_possible_cabinet_action = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_possible_cabinet_action = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_possible_cabinet_action = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_possible_cabinet_action = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_cabinet_action value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_possible_cabinet_action = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_possible_cabinet_action value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_positive_enforced_war_goal
+#---------------------------
+is_visible__has_positive_enforced_war_goal = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_positive_enforced_war_goal = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_positive_enforced_war_goal = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_positive_enforced_war_goal = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_positive_enforced_war_goal = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_positive_enforced_war_goal = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_positive_enforced_war_goal value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_positive_enforced_war_goal = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_positive_enforced_war_goal value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_positive_white_peace
+#---------------------------
+is_visible__has_positive_white_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_positive_white_peace = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_positive_white_peace = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_positive_white_peace = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_positive_white_peace = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_positive_white_peace = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_positive_white_peace value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_positive_white_peace = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_positive_white_peace value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_unraised_levies_in_war
+#---------------------------
+is_visible__has_unraised_levies_in_war = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unraised_levies_in_war = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_unraised_levies_in_war = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unraised_levies_in_war = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_unraised_levies_in_war = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_unraised_levies_in_war = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unraised_levies_in_war value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_unraised_levies_in_war = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unraised_levies_in_war value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_max_diplomats_available
+#---------------------------
+is_visible__has_max_diplomats_available = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_max_diplomats_available = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_max_diplomats_available = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_max_diplomats_available = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_max_diplomats_available = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_max_diplomats_available = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_max_diplomats_available value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_max_diplomats_available = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_max_diplomats_available value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_religious_aspect_available
+#---------------------------
+is_visible__has_religious_aspect_available = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_religious_aspect_available = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_religious_aspect_available = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_religious_aspect_available = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_religious_aspect_available = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_religious_aspect_available = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_religious_aspect_available value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_religious_aspect_available = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_religious_aspect_available value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_spend_religious_influence
+#---------------------------
+is_visible__can_spend_religious_influence = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_spend_religious_influence = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_spend_religious_influence = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_spend_religious_influence = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_spend_religious_influence = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_spend_religious_influence = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_spend_religious_influence value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_spend_religious_influence = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_spend_religious_influence value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_use_religious_action
+#---------------------------
+is_visible__can_use_religious_action = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_use_religious_action = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_use_religious_action = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_use_religious_action = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_use_religious_action = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_use_religious_action = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_use_religious_action value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_use_religious_action = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_use_religious_action value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_religious_focus_available
+#---------------------------
+is_visible__has_religious_focus_available = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_religious_focus_available = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_religious_focus_available = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_religious_focus_available = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_religious_focus_available = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_religious_focus_available = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_religious_focus_available value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_religious_focus_available = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_religious_focus_available value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_unmarried_children
+#---------------------------
+is_visible__has_unmarried_children = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unmarried_children = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_unmarried_children = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_unmarried_children = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_unmarried_children = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_unmarried_children = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unmarried_children value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_unmarried_children = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_unmarried_children value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_request_aid
+#---------------------------
+is_visible__can_request_aid = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_request_aid = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_request_aid = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_request_aid = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_request_aid = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_request_aid = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_request_aid value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_request_aid = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_request_aid value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# heir_can_have_better_education
+#---------------------------
+is_visible__heir_can_have_better_education = {
+    is_shown = {
+        NOT = { var:alert_visibility__heir_can_have_better_education = { compare_value = 0 } }
+    }
+}
+
+is_hidden__heir_can_have_better_education = {
+    is_shown = {
+        NOT = { var:alert_visibility__heir_can_have_better_education = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__heir_can_have_better_education = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__heir_can_have_better_education = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__heir_can_have_better_education value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__heir_can_have_better_education = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__heir_can_have_better_education value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_join_sect
+#---------------------------
+is_visible__can_join_sect = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_join_sect = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_join_sect = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_join_sect = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_join_sect = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_join_sect = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_join_sect value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_join_sect = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_join_sect value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# can_invite_religious_figure
+#---------------------------
+is_visible__can_invite_religious_figure = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_invite_religious_figure = { compare_value = 0 } }
+    }
+}
+
+is_hidden__can_invite_religious_figure = {
+    is_shown = {
+        NOT = { var:alert_visibility__can_invite_religious_figure = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__can_invite_religious_figure = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__can_invite_religious_figure = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__can_invite_religious_figure value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__can_invite_religious_figure = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__can_invite_religious_figure value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_uneducated_child
+#---------------------------
+is_visible__has_uneducated_child = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_uneducated_child = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_uneducated_child = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_uneducated_child = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_uneducated_child = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_uneducated_child = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_uneducated_child value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_uneducated_child = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_uneducated_child value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# is_startup_help
+#---------------------------
+is_visible__is_startup_help = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_startup_help = { compare_value = 0 } }
+    }
+}
+
+is_hidden__is_startup_help = {
+    is_shown = {
+        NOT = { var:alert_visibility__is_startup_help = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__is_startup_help = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__is_startup_help = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__is_startup_help value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__is_startup_help = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__is_startup_help value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# non_expert_welcome
+#---------------------------
+is_visible__non_expert_welcome = {
+    is_shown = {
+        NOT = { var:alert_visibility__non_expert_welcome = { compare_value = 0 } }
+    }
+}
+
+is_hidden__non_expert_welcome = {
+    is_shown = {
+        NOT = { var:alert_visibility__non_expert_welcome = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__non_expert_welcome = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__non_expert_welcome = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__non_expert_welcome value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__non_expert_welcome = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__non_expert_welcome value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# start_new_mission
+#---------------------------
+is_visible__start_new_mission = {
+    is_shown = {
+        NOT = { var:alert_visibility__start_new_mission = { compare_value = 0 } }
+    }
+}
+
+is_hidden__start_new_mission = {
+    is_shown = {
+        NOT = { var:alert_visibility__start_new_mission = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__start_new_mission = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__start_new_mission = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__start_new_mission value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__start_new_mission = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__start_new_mission value = 0 }
+        }
+    }
+}
+
+#---------------------------
+# has_not_any_control_groups
+#---------------------------
+is_visible__has_not_any_control_groups = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_not_any_control_groups = { compare_value = 0 } }
+    }
+}
+
+is_hidden__has_not_any_control_groups = {
+    is_shown = {
+        NOT = { var:alert_visibility__has_not_any_control_groups = { compare_value = 1 } }
+    }
+}
+
+toggle_visibility__has_not_any_control_groups = {
+    effect = {
+        if = {
+            limit = { 
+                var:alert_visibility__has_not_any_control_groups = { compare_value = 0 }
+            }
+            
+            set_variable = { name = alert_visibility__has_not_any_control_groups value = 1 }
+        }
+        else_if = {
+            limit = { 
+                var:alert_visibility__has_not_any_control_groups = { compare_value = 1 }
+            }
+            
+            set_variable = { name = alert_visibility__has_not_any_control_groups value = 0 }
+        }
+    }
+}
+

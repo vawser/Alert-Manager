@@ -1,0 +1,11 @@
+﻿{
+	"name":	"Alert Manager",
+	"id":	"alert.manager",
+	"version":	"1.0.0",
+	"supported_game_version":	"1.0.3",
+	"short_description":	"",
+	"tags":	["User Interface"],
+	"relationships":	[],
+	"game_custom_data":	{
+}
+}

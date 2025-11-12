@@ -134,6 +134,7 @@ template green_alert {
 	spriteborder_bottom = 21
 	texture_density = 4
 	using = snd_UI_hover_alert
+    
 	blockoverride "alert_appear_default_soundeffect" { 
 		on_start = "[PlayAudioEffect('UI_alert_appear_green')]"
 	}
@@ -538,6 +539,8 @@ types AlertManager {
 		alert_banner = {
 			name = "dangerous_relation"
 
+             visible = "[GetScriptedGui('is_visible__dangerous_relation').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -562,6 +565,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_intervene_in_rival_war"
 
+             visible = "[GetScriptedGui('is_visible__can_intervene_in_rival_war').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -586,6 +591,8 @@ types AlertManager {
 		alert_banner = {
 			name = "estate_unhappy_with_lack_of_parliament"
 
+             visible = "[GetScriptedGui('is_visible__estate_unhappy_with_lack_of_parliament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			datacontext = "[GetGenericAction('call_parliament')]"
 
 			action_tooltip = {
@@ -612,6 +619,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_call_for_peace"
 			
+             visible = "[GetScriptedGui('is_visible__has_call_for_peace').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_modifier = shift
 				click_type = left
@@ -652,6 +661,8 @@ types AlertManager {
 			name = "can_potentially_be_target_of_io"
 			using = orange_alert
 
+             visible = "[GetScriptedGui('is_visible__can_potentially_be_target_of_io').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -902,6 +913,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_negative_enforced_war_goal"
 
+             visible = "[GetScriptedGui('is_visible__has_negative_enforced_war_goal').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = orange_alert
 
 			blockoverride "icon_texture" {
@@ -916,6 +929,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_negative_white_peace"
 
+             visible = "[GetScriptedGui('is_visible__has_negative_white_peace').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = orange_alert
 
 			blockoverride "icon_texture" {
@@ -930,6 +945,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_io_breaking"
 
+             visible = "[GetScriptedGui('is_visible__has_io_breaking').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -951,6 +968,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_over_diplomacy_limit"
 
+             visible = "[GetScriptedGui('is_visible__has_over_diplomacy_limit').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -995,6 +1014,8 @@ types AlertManager {
 		alert_banner = {
 			name = "member_leaving_union"
 
+             visible = "[GetScriptedGui('is_visible__member_leaving_union').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_HAS_MEMBER_LEAVING_LEFT_CLICK"
@@ -1016,6 +1037,8 @@ types AlertManager {
 		alert_banner = {
 			name = "clan_can_become_landed"
 
+             visible = "[GetScriptedGui('is_visible__clan_can_become_landed').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CLAN_CAN_SETTLE_LEFT_CLICK"
@@ -1038,6 +1061,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_imminent_revolt"
 
+             visible = "[GetScriptedGui('is_visible__has_imminent_revolt').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1089,6 +1114,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_dangerous_deficit"
 
+             visible = "[GetScriptedGui('is_visible__has_dangerous_deficit').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1139,6 +1166,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_low_army_maintenance"
 
+             visible = "[GetScriptedGui('is_visible__has_low_army_maintenance').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1163,6 +1192,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_low_navy_maintenance"
 
+             visible = "[GetScriptedGui('is_visible__has_low_navy_maintenance').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1187,6 +1218,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_high_war_exhaustion"
 
+             visible = "[GetScriptedGui('is_visible__has_high_war_exhaustion').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = orange_alert
 			
 			action_tooltip = {
@@ -1226,6 +1259,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_doom"
 
+             visible = "[GetScriptedGui('is_visible__has_doom').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = yellow_alert
 
 			action_tooltip = {
@@ -1287,6 +1322,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_high_doom"
 
+             visible = "[GetScriptedGui('is_visible__has_high_doom').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = orange_alert
 
 			action_tooltip = {
@@ -1348,6 +1385,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_army_with_very_low_food"
 
+             visible = "[GetScriptedGui('is_visible__has_army_with_very_low_food').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -1369,6 +1408,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_rebellious_estates"
 			
+             visible = "[GetScriptedGui('is_visible__has_rebellious_estates').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1413,6 +1454,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_high_inflation"
 
+             visible = "[GetScriptedGui('is_visible__has_high_inflation').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1463,6 +1506,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_maxed_out_stored_research_progress"
 
+             visible = "[GetScriptedGui('is_visible__has_maxed_out_stored_research_progress').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1513,6 +1558,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_rebellious_subjects"
 
+             visible = "[GetScriptedGui('is_visible__has_rebellious_subjects').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1555,6 +1602,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_raised_army_levies_in_peace"
 
+             visible = "[GetScriptedGui('is_visible__has_raised_army_levies_in_peace').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1579,6 +1628,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_raised_navy_levies_in_peace"
 
+             visible = "[GetScriptedGui('is_visible__has_raised_navy_levies_in_peace').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1603,6 +1654,8 @@ types AlertManager {
 		alert_banner = {
 			name = "lack_societal_value_requirements_for_government_reform"
 
+             visible = "[GetScriptedGui('is_visible__lack_societal_value_requirements_for_government_reform').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1627,6 +1680,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_not_enough_goods_for_any_ship_repairs"
 
+             visible = "[GetScriptedGui('is_visible__has_not_enough_goods_for_any_ship_repairs').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_MARKETS_LEFT_CLICK"
@@ -1775,6 +1830,8 @@ types AlertManager {
 		alert_banner = {
 			name = "is_over_fort_limit"
 
+             visible = "[GetScriptedGui('is_visible__is_over_fort_limit').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1799,6 +1856,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_weather_system" # Could be bad, as in Sweden, or in a fantasy mod, possibly even good?
 
+             visible = "[GetScriptedGui('is_visible__has_weather_system').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -1821,6 +1880,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_less_power_in_union"
 
+             visible = "[GetScriptedGui('is_visible__has_less_power_in_union').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_HAS_LESS_POWER_IN_UNION_LEFT_CLICK"
@@ -1931,6 +1992,8 @@ types AlertManager {
 		alert_banner = {
 			name = "truce_ending"
 
+             visible = "[GetScriptedGui('is_visible__truce_ending').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -1956,6 +2019,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_nearly_maxed_out_stored_research_progress"
 
+             visible = "[GetScriptedGui('is_visible__has_nearly_maxed_out_stored_research_progress').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2006,6 +2071,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_army_with_low_food"
 
+             visible = "[GetScriptedGui('is_visible__has_army_with_low_food').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -2027,6 +2094,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_casus_belli"
 
+             visible = "[GetScriptedGui('is_visible__has_casus_belli').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -2074,6 +2143,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_unhappy_estates"
 
+             visible = "[GetScriptedGui('is_visible__has_unhappy_estates').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2125,6 +2196,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_disease"
 
+             visible = "[GetScriptedGui('is_visible__has_disease').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2149,6 +2222,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_pirates_in_maritime_areas"
 
+             visible = "[GetScriptedGui('is_visible__has_pirates_in_maritime_areas').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2172,6 +2247,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_inflation"
 
+             visible = "[GetScriptedGui('is_visible__has_inflation').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2222,6 +2299,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_inefficient_minting"
 
+             visible = "[GetScriptedGui('is_visible__has_inefficient_minting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2252,6 +2331,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_unprofitable_trade"
 
+             visible = "[GetScriptedGui('is_visible__has_unprofitable_trade').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -2277,6 +2358,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_no_supplies_trade"
 
+             visible = "[GetScriptedGui('is_visible__has_no_supplies_trade').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -2301,6 +2384,8 @@ types AlertManager {
 		alert_banner = {
 			name = "lacks_of_rivals"
 
+             visible = "[GetScriptedGui('is_visible__lacks_of_rivals').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2342,6 +2427,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_expiring_contracts"
 
+             visible = "[GetScriptedGui('is_visible__has_expiring_contracts').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2366,6 +2453,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_join_targetted_io"
 
+             visible = "[GetScriptedGui('is_visible__can_join_targetted_io').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2387,6 +2476,8 @@ types AlertManager {
 		situation_banner = {
 			name = "PARLIAMENT_IN_SESSION"
 
+             visible = "[GetScriptedGui('is_visible__parliament_in_session').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = alert_tooltip
 
 			action_tooltip = {
@@ -2512,6 +2603,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_unmarried_adult_ruler"
 
+             visible = "[GetScriptedGui('is_visible__has_unmarried_adult_ruler').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2559,6 +2652,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_unmarried_adult_heir"
 
+             visible = "[GetScriptedGui('is_visible__has_unmarried_adult_heir').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2580,6 +2675,8 @@ types AlertManager {
 		alert_banner = {
 			name = "is_heir_underage"
 
+             visible = "[GetScriptedGui('is_visible__is_heir_underage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2627,6 +2724,8 @@ types AlertManager {
 		alert_banner = {
 			name = "is_heir_incompetent"
 
+             visible = "[GetScriptedGui('is_visible__is_heir_incompetent').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2648,6 +2747,8 @@ types AlertManager {
 		alert_banner = {
 			name = "is_ruler_incompetent"
 
+             visible = "[GetScriptedGui('is_visible__is_ruler_incompetent').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2669,6 +2770,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_army_without_leader"
 
+             visible = "[GetScriptedGui('is_visible__has_army_without_leader').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -2711,6 +2814,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_navy_outside_range"
 
+             visible = "[GetScriptedGui('is_visible__has_navy_outside_range').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -2732,6 +2837,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_unprofitable_buildings"
 
+             visible = "[GetScriptedGui('is_visible__has_unprofitable_buildings').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -2911,6 +3018,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_buildings_missing_input"
 
+             visible = "[GetScriptedGui('is_visible__has_buildings_missing_input').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = yellow_alert
 			# using = alert_list_tooltip
 
@@ -3105,6 +3214,8 @@ types AlertManager {
 		alert_banner = {
 			name = "lack_pop_promotion_to_fill_buildings"
 
+             visible = "[GetScriptedGui('is_visible__lack_pop_promotion_to_fill_buildings').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -3145,7 +3256,7 @@ types AlertManager {
 
 		alert_banner = {
 			name = "lack_pop_for_rgo"
-            visible = "[GetScriptedGui('is_visible__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+             visible = "[GetScriptedGui('is_visible__lack_pop_for_rgo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
             
 			action_tooltip = {
 				click_type = left
@@ -3188,6 +3299,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_constructions_missing_input"
 
+             visible = "[GetScriptedGui('is_visible__has_constructions_missing_input').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = red_alert
 
 			tooltipwidget = { 
@@ -3378,6 +3491,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_starving_provinces"
 
+             visible = "[GetScriptedGui('is_visible__has_starving_provinces').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3400,6 +3515,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_risk_starving_provinces"
 
+             visible = "[GetScriptedGui('is_visible__has_risk_starving_provinces').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3422,6 +3539,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_conquered_provinces"
 
+             visible = "[GetScriptedGui('is_visible__has_conquered_provinces').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3467,6 +3586,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_pop_needs"
 
+             visible = "[GetScriptedGui('is_visible__has_pop_needs').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = yellow_alert
 
 			tooltipwidget = { 
@@ -3668,6 +3789,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_blockaded_ports"
 
+             visible = "[GetScriptedGui('is_visible__has_blockaded_ports').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3690,6 +3813,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_exiled_units"
 
+             visible = "[GetScriptedGui('is_visible__has_exiled_units').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3712,6 +3837,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_armies_on_ice"
 
+             visible = "[GetScriptedGui('is_visible__has_armies_on_ice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3733,6 +3860,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_navies_stuck_in_ice"
 
+             visible = "[GetScriptedGui('is_visible__has_navies_stuck_in_ice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3754,6 +3883,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_navy_attrition"
 
+             visible = "[GetScriptedGui('is_visible__has_navy_attrition').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3775,6 +3906,8 @@ types AlertManager {
 		alert_banner = {
 			name = "is_voter_in_active_resolution"
 
+             visible = "[GetScriptedGui('is_visible__is_voter_in_active_resolution').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -3796,6 +3929,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_possible_revolt"
 
+             visible = "[GetScriptedGui('is_visible__has_possible_revolt').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -3847,6 +3982,8 @@ types AlertManager {
 		alert_banner = {
 			name = "lack_cabinet_for_cabinet_action"
 
+             visible = "[GetScriptedGui('is_visible__lack_cabinet_for_cabinet_action').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -3891,6 +4028,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_disloyal_subjects"
 
+             visible = "[GetScriptedGui('is_visible__has_disloyal_subjects').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -3933,6 +4072,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_over_accepted_culture_limit"
 			
+             visible = "[GetScriptedGui('is_visible__has_over_accepted_culture_limit').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -3977,6 +4118,8 @@ types AlertManager {
 		alert_banner = {
 			name = "missing_explorer"
 
+             visible = "[GetScriptedGui('is_visible__missing_explorer').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_MISSING_EXPLORER_LEFT_CLICK"
@@ -4001,6 +4144,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_low_food_stockpile_market"
 
+             visible = "[GetScriptedGui('is_visible__has_low_food_stockpile_market').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -4042,6 +4187,8 @@ types AlertManager {
 		alert_banner = {
 			name = "depopulating_locations"
 
+             visible = "[GetScriptedGui('is_visible__depopulating_locations').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -4064,6 +4211,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_low_purity"
 
+             visible = "[GetScriptedGui('is_visible__has_low_purity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4110,6 +4259,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_not_enough_goods_for_ship_repairs"
 
+             visible = "[GetScriptedGui('is_visible__has_not_enough_goods_for_ship_repairs').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_MARKETS_LEFT_CLICK"
@@ -4258,6 +4409,8 @@ types AlertManager {
 		alert_banner = {
 			name = "is_at_fort_limit"
 
+             visible = "[GetScriptedGui('is_visible__is_at_fort_limit').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -4286,6 +4439,8 @@ types AlertManager {
 		alert_banner = {
 			name = "annexing_disloyal_subject"
 
+             visible = "[GetScriptedGui('is_visible__annexing_disloyal_subject').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4333,6 +4488,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_player_call_parliament"	
 
+             visible = "[GetScriptedGui('is_visible__can_player_call_parliament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			datacontext = "[GetGenericAction('call_parliament')]"
 
 			action_tooltip = {
@@ -4359,6 +4516,8 @@ types AlertManager {
 		alert_banner = {
 			name = "no_parliament_debate"
 
+             visible = "[GetScriptedGui('is_visible__no_parliament_debate').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4384,6 +4543,8 @@ types AlertManager {
 			name = "has_available_trade_capacity"
 			using = green_alert
 
+             visible = "[GetScriptedGui('is_visible__has_available_trade_capacity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_MARKETS_LEFT_CLICK"
@@ -4427,6 +4588,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_do_more_research"
 
+             visible = "[GetScriptedGui('is_visible__can_do_more_research').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4477,6 +4640,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_embrace_institutions"
 
+             visible = "[GetScriptedGui('is_visible__can_embrace_institutions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4502,6 +4667,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_possible_country_rank_upgrade"
 
+             visible = "[GetScriptedGui('is_visible__has_possible_country_rank_upgrade').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4526,6 +4693,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_possible_reform"
 
+             visible = "[GetScriptedGui('is_visible__has_possible_reform').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4576,6 +4745,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_possible_law"
 
+             visible = "[GetScriptedGui('is_visible__has_possible_law').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -4618,6 +4789,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_possible_formable_country"
 
+             visible = "[GetScriptedGui('is_visible__has_possible_formable_country').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4711,6 +4884,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_possible_cabinet_action"
 
+             visible = "[GetScriptedGui('is_visible__has_possible_cabinet_action').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4761,6 +4936,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_positive_enforced_war_goal"
 
+             visible = "[GetScriptedGui('is_visible__has_positive_enforced_war_goal').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4782,6 +4959,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_positive_white_peace"
 
+             visible = "[GetScriptedGui('is_visible__has_positive_white_peace').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = green_alert
 
 			blockoverride "icon_texture" {
@@ -4796,6 +4975,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_unraised_levies_in_war"
 
+             visible = "[GetScriptedGui('is_visible__has_unraised_levies_in_war').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -4843,6 +5024,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_max_diplomats_available"
 
+             visible = "[GetScriptedGui('is_visible__has_max_diplomats_available').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4867,6 +5050,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_religious_aspect_available"
 
+             visible = "[GetScriptedGui('is_visible__has_religious_aspect_available').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4916,6 +5101,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_use_religious_action"
 
+             visible = "[GetScriptedGui('is_visible__can_use_religious_action').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4941,6 +5128,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_religious_focus_available"
 
+             visible = "[GetScriptedGui('is_visible__has_religious_focus_available').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -4965,6 +5154,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_unmarried_children"
 
+             visible = "[GetScriptedGui('is_visible__has_unmarried_children').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_HAS_UNMARRIED_CHILDREN_LEFT_CLICK"
@@ -4987,6 +5178,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_request_aid"
 
+             visible = "[GetScriptedGui('is_visible__can_request_aid').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -5011,6 +5204,8 @@ types AlertManager {
 		alert_banner = {
 			name = "heir_can_have_better_education"
 
+             visible = "[GetScriptedGui('is_visible__heir_can_have_better_education').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -5032,6 +5227,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_join_sect"
 
+             visible = "[GetScriptedGui('is_visible__can_join_sect').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -5081,6 +5278,8 @@ types AlertManager {
 		alert_banner = {
 			name = "can_invite_religious_figure"
 
+             visible = "[GetScriptedGui('is_visible__can_invite_religious_figure').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_LEFT_CLICK"
@@ -5105,6 +5304,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_uneducated_child"
 
+             visible = "[GetScriptedGui('is_visible__has_uneducated_child').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "ALERT_CTA_CYCLE_LEFT_CLICK"
@@ -5210,6 +5411,8 @@ types AlertManager {
 		alert_banner = {
 			name = "is_startup_help"
 
+             visible = "[GetScriptedGui('is_visible__is_startup_help').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "OUTLINER_AGENDA_OPEN"
@@ -5249,6 +5452,8 @@ types AlertManager {
 			name = "non_expert_welcome"
 			datacontext = "[Player]"
 
+             visible = "[GetScriptedGui('is_visible__non_expert_welcome').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			action_tooltip = {
 				click_type = left
 				title = "OPEN_HINTS"
@@ -5328,6 +5533,8 @@ types AlertManager {
 		alert_banner = {
 			name = "start_new_mission"
 
+             visible = "[GetScriptedGui('is_visible__start_new_mission').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			onmousehierarchyenter = "[SetHighlightedTab('government_group')]"
 			onmousehierarchyleave = "[ResetHighlightedTab]"
 
@@ -5366,6 +5573,8 @@ types AlertManager {
 		alert_banner = {
 			name = "has_not_any_control_groups"
 
+             visible = "[GetScriptedGui('is_visible__has_not_any_control_groups').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 			using = blue_alert
 
 			blockoverride "icon_texture" {
@@ -5382,6 +5591,8 @@ types AlertManager {
 button = {
 	name = "call_ally_alert"
 
+     visible = "[GetScriptedGui('is_visible__call_ally').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 	ontextcontextchanged = "[SetAlertPriorityFromTextContext(PdxGuiWidget.AccessSelf)]"
 
 	using = alert_banner_anim
@@ -5449,6 +5660,8 @@ button = {
 button = {
 	name = "diplo_alert"
 
+     visible = "[GetScriptedGui('is_visible__diplo').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 	ontextcontextchanged = "[SetAlertPriorityFromTextContext(PdxGuiWidget.AccessSelf)]"
 
 	using = alert_banner_anim
@@ -5529,6 +5742,8 @@ button = {
 situation_banner = {
 	name = "war_alert"
 
+     visible = "[GetScriptedGui('is_visible__war').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 	datacontext = "[WarsOverviewWar.GetWar]"
 	tooltipwidget = { 
 		blockoverride "shift_left_extra" {
@@ -5636,6 +5851,8 @@ situation_banner = {
 situation_banner = {
 	name = "situation_alert"
 
+     visible = "[GetScriptedGui('is_visible__situation').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 	using = purple_alert
 	mirror = horizontal
 
@@ -5677,6 +5894,8 @@ situation_banner = {
 	name = "disaster_alert"
 	onclick = "[ShowDisaster(Disaster.Self)]"
 
+     visible = "[GetScriptedGui('is_visible__disaster').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 	using = black_alert
 	mirror = horizontal
 
@@ -5720,6 +5939,8 @@ situation_banner = {
 situation_banner = {
 	name = "potential_disaster_alert"
 	
+     visible = "[GetScriptedGui('is_visible__potential_disaster').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+            
 	# We don't wanna show the disaster panel anymore as it's confusing.
 	#onclick = "[ShowDisaster(Disaster.Self)]"
 	#action_tooltip = {
@@ -5744,6 +5965,8 @@ button = {
 	name = "mission_alert"
 	ontextcontextchanged = "[SetAlertPriorityFromTextContext(PdxGuiWidget.AccessSelf)]"
 
+     visible = "[GetScriptedGui('is_visible__mission').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+    
 	visible = "[Or(MissionAlert.IsInProgress, MissionAlert.IsMissionStartEnabled)]"
 	using = alert_banner_setup
 	using = alert_banner_anim
@@ -5847,6 +6070,8 @@ button = {
 button = {
 	ontextcontextchanged = "[SetAlertPriorityFromTextContext(PdxGuiWidget.AccessSelf)]"
 	
+     visible = "[GetScriptedGui('is_visible__annexation').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+    
 	name = "annexation_alert"
 
 	using = orange_alert
@@ -5905,6 +6130,8 @@ button = {
 button = {
 	ontextcontextchanged = "[SetAlertPriorityFromTextContext(PdxGuiWidget.AccessSelf)]"
 	
+     visible = "[GetScriptedGui('is_visible__annexation').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+    
 	name = "annexation_disloyal_alert"
 
 	using = yellow_alert
@@ -5967,6 +6194,8 @@ button = {
 ###########################################################################
 
 button = {
+     visible = "[GetScriptedGui('is_visible__io_law').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" 
+    
 	visible = "[And(GreaterThan_CFixedPoint(GetPlayer.GetFixedPointCurrencyValue('prestige'), '(CFixedPoint)4.9'), 
 	GreaterThan_CFixedPoint(GetPlayer.GetFixedPointCurrencyValue('legitimacy'), '(CFixedPoint)4.9'))]"
 	name = "international_organization_law_alert"

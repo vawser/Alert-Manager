@@ -10,11 +10,7 @@ alert_manager_init = {
             
             set_variable = { name = alert_manager_tag_initalized value = 1 }
             
-            set_variable = { name = special_alert_section_visibility value = 0 }
-            set_variable = { name = red_alert_section_visibility value = 0 }
-            set_variable = { name = orange_alert_section_visibility value = 0 }
-            set_variable = { name = yellow_alert_section_visibility value = 0 }
-            set_variable = { name = green_alert_section_visibility value = 1 }
+            set_variable = { name = alert_section_visibility value = 0 }
             
             set_variable = { name = alert_visibility__call_ally value = 1 }
             set_variable = { name = alert_visibility__diplo value = 1 }
@@ -139,160 +135,114 @@ alert_manager_init = {
 # Special Alert Section
 is_special_alert_section_visible = {
     is_shown = {
-        var:special_alert_section_visibility = { compare_value = 1 }
+        var:alert_section_visibility = { compare_value = 0 }
     }
 }
 
 is_special_alert_section_hidden = {
     is_shown = {
-        var:special_alert_section_visibility = { compare_value = 0 }
+        NOT = { var:alert_section_visibility = { compare_value = 0 } }
     }
 }
 
 toggle_special_alert_section_visibility = {
     effect = {
-        if = {
-            limit = { 
-                var:special_alert_section_visibility = { compare_value = 0 }
-            }
-            
-            set_variable = { name = special_alert_section_visibility value = 1 }
-        }
-        else_if = {
-            limit = { 
-                var:special_alert_section_visibility = { compare_value = 1 }
-            }
-            
-            set_variable = { name = special_alert_section_visibility value = 0 }
-        }
+        set_variable = { name = alert_section_visibility value = 0 }
     }
 }
 
 # Red Alert Section
 is_red_alert_section_visible = {
     is_shown = {
-        var:red_alert_section_visibility = { compare_value = 1 }
+        var:alert_section_visibility = { compare_value = 1 }
     }
 }
 
 is_red_alert_section_hidden = {
     is_shown = {
-        var:red_alert_section_visibility = { compare_value = 0 }
+        NOT = { var:alert_section_visibility = { compare_value = 1 } }
     }
 }
 
 toggle_red_alert_section_visibility = {
     effect = {
-        if = {
-            limit = { 
-                var:red_alert_section_visibility = { compare_value = 0 }
-            }
-            
-            set_variable = { name = red_alert_section_visibility value = 1 }
-        }
-        else_if = {
-            limit = { 
-                var:red_alert_section_visibility = { compare_value = 1 }
-            }
-            
-            set_variable = { name = red_alert_section_visibility value = 0 }
-        }
+        set_variable = { name = alert_section_visibility value = 1 }
     }
 }
 
 # Orange Alert Section
 is_orange_alert_section_visible = {
     is_shown = {
-        var:orange_alert_section_visibility = { compare_value = 1 }
+        var:alert_section_visibility = { compare_value = 2 }
     }
 }
 
 is_orange_alert_section_hidden = {
     is_shown = {
-        var:orange_alert_section_visibility = { compare_value = 0 }
+        NOT = { var:alert_section_visibility = { compare_value = 2 } }
     }
 }
 
 toggle_orange_alert_section_visibility = {
     effect = {
-        if = {
-            limit = { 
-                var:orange_alert_section_visibility = { compare_value = 0 }
-            }
-            
-            set_variable = { name = orange_alert_section_visibility value = 1 }
-        }
-        else_if = {
-            limit = { 
-                var:orange_alert_section_visibility = { compare_value = 1 }
-            }
-            
-            set_variable = { name = orange_alert_section_visibility value = 0 }
-        }
+        set_variable = { name = alert_section_visibility value = 2 }
     }
 }
 
 # Yellow Alert Section
 is_yellow_alert_section_visible = {
     is_shown = {
-        var:yellow_alert_section_visibility = { compare_value = 1 }
+        var:alert_section_visibility = { compare_value = 3 }
     }
 }
 
 is_yellow_alert_section_hidden = {
     is_shown = {
-        var:yellow_alert_section_visibility = { compare_value = 0 }
+        NOT = { var:alert_section_visibility = { compare_value = 3 } }
     }
 }
 
 toggle_yellow_alert_section_visibility = {
     effect = {
-        if = {
-            limit = { 
-                var:yellow_alert_section_visibility = { compare_value = 0 }
-            }
-            
-            set_variable = { name = yellow_alert_section_visibility value = 1 }
-        }
-        else_if = {
-            limit = { 
-                var:yellow_alert_section_visibility = { compare_value = 1 }
-            }
-            
-            set_variable = { name = yellow_alert_section_visibility value = 0 }
-        }
+        set_variable = { name = alert_section_visibility value = 3 }
     }
 }
 
 # Green Alert Section
 is_green_alert_section_visible = {
     is_shown = {
-        var:green_alert_section_visibility = { compare_value = 1 }
+        var:alert_section_visibility = { compare_value = 4 }
     }
 }
 
 is_green_alert_section_hidden = {
     is_shown = {
-        var:green_alert_section_visibility = { compare_value = 0 }
+        NOT = { var:alert_section_visibility = { compare_value = 4 } }
     }
 }
 
 toggle_green_alert_section_visibility = {
     effect = {
-        if = {
-            limit = { 
-                var:green_alert_section_visibility = { compare_value = 0 }
-            }
-            
-            set_variable = { name = green_alert_section_visibility value = 1 }
-        }
-        else_if = {
-            limit = { 
-                var:green_alert_section_visibility = { compare_value = 1 }
-            }
-            
-            set_variable = { name = green_alert_section_visibility value = 0 }
-        }
+        set_variable = { name = alert_section_visibility value = 4 }
+    }
+}
+
+# Blue Alert Section
+is_blue_alert_section_visible = {
+    is_shown = {
+        var:alert_section_visibility = { compare_value = 5 }
+    }
+}
+
+is_blue_alert_section_hidden = {
+    is_shown = {
+        NOT = { var:alert_section_visibility = { compare_value = 5 } }
+    }
+}
+
+toggle_blue_alert_section_visibility = {
+    effect = {
+        set_variable = { name = alert_section_visibility value = 5 }
     }
 }
 
